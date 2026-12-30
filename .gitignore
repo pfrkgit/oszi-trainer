@@ -6,6 +6,7 @@
 !/README.md
 !/LICENSE.md
 !/bilder/
+!/docs/
 !/firmware/
 !/gehaeuse/
 !/doku/
@@ -16,4 +17,5 @@
 !/doku/board-4848S040/anschluesse.md
 CLAUDE.md
 *.bin
+!/docs/firmware/*.bin
 /firmware/esp-idf-pfad.txt

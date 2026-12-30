@@ -1,0 +1,25 @@
+{
+    "name":  "Oszi-Trainer",
+    "version":  "0.3.1",
+    "new_install_prompt_erase":  true,
+    "new_install_improv_wait_time":  0,
+    "builds":  [
+                   {
+                       "chipFamily":  "ESP32-S3",
+                       "parts":  [
+                                     {
+                                         "path":  "firmware/bootloader.bin",
+                                         "offset":  0
+                                     },
+                                     {
+                                         "path":  "firmware/partition-table.bin",
+                                         "offset":  32768
+                                     },
+                                     {
+                                         "path":  "firmware/oszi_trainer.bin",
+                                         "offset":  65536
+                                     }
+                                 ]
+                   }
+               ]
+}

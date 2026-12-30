@@ -16,6 +16,8 @@ Blickrichtung und alle Stecker: `../doku/board-4848S040/anschluesse.md`. Nur Osz
 
 ## Aufspielen
 
+Ohne Bauen, im Browser: https://pfrkgit.github.io/oszi-trainer. Zum Selbstbauen weiter hier.
+
 Braucht Windows und [ESP-IDF 6.1](https://docs.espressif.com/projects/esp-idf/en/v6.1/esp32s3/get-started/index.html). Den Ordner von ESP-IDF einmal in die Datei `esp-idf-pfad.txt` neben `flashen.ps1` schreiben, mit `-Idf` angeben oder in der Umgebungsvariable `IDF_PATH` haben. Unter Linux und macOS geht `idf.py build flash` (nicht ausprobiert).
 
 Board per USB anschließen, dann in PowerShell in diesem Ordner:

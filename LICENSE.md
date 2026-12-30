@@ -28,4 +28,6 @@ Die Lizenz ist keine Open-Source-Lizenz im Sinn der Open Source Initiative. Kurz
 
 Was an den Lektionen geändert wurde, steht in [firmware/README.md](firmware/README.md#herkunft-und-lizenz). Material von Elecrow aus dem ScopeBuddy-Projekt ist nicht enthalten.
 
-LVGL und die Komponenten von Espressif sind nicht Teil dieses Projekts. Sie werden beim Bauen geladen und behalten ihre eigenen Lizenzen.
+LVGL und die Komponenten von Espressif liegen nicht als Quelltext in diesem Projekt. Sie werden beim Bauen geladen und behalten ihre eigenen Lizenzen. Für die fertige Firmware in `docs/firmware/` stehen alle Lizenztexte in [docs/lizenzen/lizenzen.txt](docs/lizenzen/lizenzen.txt).
+
+`docs/esp-web-tools/` ist [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.5.2, unverändert, [Apache License 2.0](docs/esp-web-tools/LICENSE.txt).

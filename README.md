@@ -36,7 +36,7 @@ Firmware 0.3.1 vom 30.12.2026.
 ## Nachbauen
 
 1. **Board:** Guition ESP32-4848S040 (ESP32-S3, 16 MB Flash, 8 MB PSRAM, 480 × 480). Geprüft ist nur Platine V1.3.
-2. **Firmware:** bauen und aufspielen nach [firmware/README.md](firmware/README.md).
+2. **Firmware:** im Browser installieren: **https://pfrkgit.github.io/oszi-trainer** (Chrome oder Edge am PC). Selbst bauen: [firmware/README.md](firmware/README.md).
 3. **Anschluss:** [doku/verkabelung.md](doku/verkabelung.md). Zum Ausprobieren reichen drei Steckkabel.
 4. **Gehäuse:** Druckdateien und Teileliste in [gehaeuse/](gehaeuse/README.md).
 
@@ -59,7 +59,7 @@ Wer das ESP32-4848S040 mit ESP-IDF 6.1 und LVGL 9.6 zum Laufen bringen will, bra
 
 ## English
 
-Oszi-Trainer is an oscilloscope practice device for the Guition ESP32-4848S040 (ESP32-S3, 4", 480 × 480). It outputs 3.3 V test signals on two channels, sets measuring tasks, suggests scope settings and checks your readings. The user interface and documentation are in German. It is a modified version based on ScopeBuddy, not an official release.
+Oszi-Trainer is an oscilloscope practice device for the Guition ESP32-4848S040 (ESP32-S3, 4", 480 × 480). It outputs 3.3 V test signals on two channels, sets measuring tasks, suggests scope settings and checks your readings. The user interface and documentation are in German. It is a modified version based on ScopeBuddy, not an official release. Install it from your browser (Chrome or Edge) at https://pfrkgit.github.io/oszi-trainer.
 
 If you only need the display running on ESP-IDF 6.1 with LVGL 9.6, look at `firmware/main/board.c` (ST7701 init sequence, RGB timing, GT911 touch, backlight) and `firmware/main/include/pins.h`:
 

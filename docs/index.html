@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oszi-Trainer installieren</title>
+<meta name="description" content="Firmware für den Oszi-Trainer direkt im Browser auf das Guition ESP32-4848S040 aufspielen.">
+<script type="module" src="esp-web-tools/install-button.js"></script>
+<style>
+:root { color-scheme: dark; --grund: #070d1a; --flaeche: #161f36; --linie: #2a3856; --text: #f2f5fa; --leise: #a9b4c8; --blau: #2a7de1; --gelb: #ffd23f; --gruen: #6be83c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 16px 4rem; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; margin: 0 0 .6rem; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 2.6rem 0 .6rem; }
+p, li { max-width: 40rem; }
+a { color: #7fb4ff; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
+.leise { color: var(--leise); }
+.geraet { display: block; width: 100%; height: auto; border-radius: 8px; margin: 1.6rem 0; }
+.start { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px; padding: 1.25rem; }
+.start p { margin: 0 0 1rem; }
+.knopf { font: inherit; font-weight: 600; color: #fff; background: #1f6fd1; border: 0; border-radius: 8px; padding: .8rem 1.5rem; min-height: 48px; cursor: pointer; }
+.knopf:hover { background: var(--blau); }
+.fehlt { margin: 0; color: var(--gelb); }
+ol, ul { padding-left: 1.4rem; }
+li { margin: .4rem 0; }
+table { border-collapse: collapse; width: 100%; max-width: 40rem; }
+th, td { text-align: left; padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--linie); }
+.ch1 { color: var(--gelb); } .ch2 { color: var(--gruen); }
+code, pre { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+pre { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 8px; padding: .9rem; overflow-x: auto; }
+details { border-top: 1px solid var(--linie); padding: .7rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--linie); }
+summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+footer { margin-top: 3rem; font-size: .92rem; color: var(--leise); }
+</style>
+</head>
+<body>
+<main>
+<h1>Oszi-Trainer installieren</h1>
+<p>Spielt die Firmware direkt aus dem Browser auf das 4-Zoll-Display <strong>Guition ESP32-4848S040</strong>. Ein Zusatzprogramm brauchst du nicht, höchstens den Treiber für den USB-Chip.</p>
+<img class="geraet" src="geraet.jpg" width="1920" height="1080" alt="3D-Bild des Oszi-Trainers: Pultgehäuse mit Touchdisplay, zwei BNC-Buchsen und drei Polklemmen">
+
+<section class="start" aria-label="Installation">
+<p>Firmware <strong id="version">wird geladen</strong>. Die Software ab Werk wird dabei überschrieben.</p>
+<esp-web-install-button manifest="manifest.json">
+<button class="knopf" slot="activate">Installieren</button>
+<p class="fehlt" slot="unsupported">Dieser Browser kann nicht auf USB-Geräte zugreifen. Öffne die Seite am PC in Chrome oder Edge.</p>
+<p class="fehlt" slot="not-allowed">Der Zugriff auf USB-Geräte geht nur über eine sichere Adresse, die mit https beginnt.</p>
+</esp-web-install-button>
+</section>
+
+<h2>So geht es</h2>
+<ol>
+<li>Seite am PC in Chrome oder Edge öffnen.</li>
+<li>Board mit einem USB-Kabel anschließen, das auch Daten überträgt. Sonst nichts anschließen, auch keinen Akku und keine zweite 5-V-Versorgung.</li>
+<li>Auf „Installieren“ klicken und den Anschluss mit „CH340“ oder „USB Serial“ im Namen wählen.</li>
+<li>Installation bestätigen und warten, bis sie fertig gemeldet wird. Das Fenster des Werkzeugs ist auf Englisch.</li>
+<li>Das Display startet mit der Liste der Lektionen. Bleibt es dunkel, das USB-Kabel kurz abziehen und wieder anstecken.</li>
+</ol>
+<p><strong>Update:</strong> genauso vorgehen und den Haken bei „Erase device“ nicht setzen. Dann bleiben Profile und Fortschritt erhalten.</p>
+
+<h2>Signale abgreifen</h2>
+<table>
+<tr><th scope="col">Signal</th><th scope="col">Pin an Buchse H1</th></tr>
+<tr><td class="ch1">CH1</td><td>GPIO40</td></tr>
+<tr><td class="ch2">CH2</td><td>GPIO2</td></tr>
+<tr><td>Masse</td><td>GND</td></tr>
+</table>
+<p>Die Ausgänge liefern 3,3 V. Nur Messgeräte anschließen und nicht kurzschließen. Mehr dazu unter <a href="https://github.com/pfrkgit/oszi-trainer/blob/main/doku/verkabelung.md">Verkabelung</a>.</p>
+
+<h2>Wenn etwas nicht klappt</h2>
+<details><summary>Kein Anschluss in der Liste</summary>
+<p>Meist überträgt das Kabel nur Strom, also zuerst ein anderes probieren. Sonst fehlt der Treiber für den USB-Chip CH340. Das Fenster zeigt einen Link dazu, wenn du die Auswahl abbrichst.</p></details>
+<details><summary>Die Verbindung schlägt fehl</summary>
+<p>Andere Programme schließen, die den Anschluss benutzen, zum Beispiel einen seriellen Monitor. Danach die Taste BOOT auf der Platine halten, RST kurz drücken, BOOT loslassen und neu versuchen. Die Tasten sitzen innen, dafür muss die Rückseite ab.</p></details>
+<details><summary>Software ab Werk vorher sichern</summary>
+<p>Das geht nicht im Browser. Mit Python auf dem PC, den Anschluss <code>COM5</code> anpassen:</p>
+<pre>python -m pip install esptool
+python -m esptool --chip esp32s3 --port COM5 read-flash 0 0x1000000 werk.bin</pre></details>
+<details><summary>Welche Boards gehen?</summary>
+<p>Geprüft ist nur das Guition ESP32-4848S040 mit Platine V1.3. Andere Displays mit ESP32-S3 bleiben mit dieser Firmware dunkel.</p></details>
+
+<h2 lang="en">English</h2>
+<p lang="en">This page installs the Oszi-Trainer firmware on a Guition ESP32-4848S040. Use Chrome or Edge on a computer, connect the board by USB, click “Installieren” and pick the CH340 port. The factory firmware will be overwritten. The device interface is in German.</p>
+
+<footer>
+<p>Based on ScopeBuddy by Johannes Börnsen — <a href="https://github.com/johannesboernsen/ScopeBuddy">https://github.com/johannesboernsen/ScopeBuddy</a>. Oszi-Trainer ist eine eigenständige Abwandlung und keine offizielle ScopeBuddy-Version.</p>
+<p><a href="https://github.com/pfrkgit/oszi-trainer">Quelltext und Bauanleitung</a> · <a href="lizenzen/lizenzen.txt">Lizenzen</a> · <a href="https://pfrk.de">pfrk.de</a></p>
+<p>Diese Seite lädt nichts von fremden Servern. GitHub stellt sie bereit und speichert dabei die IP-Adressen der Besucher.</p>
+</footer>
+</main>
+<script>
+fetch('manifest.json').then(r => r.json()).then(m => { document.getElementById('version').textContent = m.version; })
+  .catch(() => { document.getElementById('version').textContent = '(Version unbekannt)'; });
+</script>
+</body>
+</html>
