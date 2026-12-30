@@ -12,7 +12,15 @@ Stand 30.12.2026. Mit Steckkabeln an H1 ausprobiert. Der feste Aufbau mit Widers
 
 Blick von hinten auf das offene Display, USB links. H1 ist die schwarze Buchse mit 2 × 4 Löchern, alle drei Signale liegen in der **linken** Reihe.
 
-![Rückseite der Platine V1.3](../bilder/board-rueckseite.jpg)
+![Rückseite des Displays mit den drei Kabeln an H1](../bilder/anschluss-gesamt.jpg)
+
+So stecken die drei Kabel in H1:
+
+![Nahaufnahme von H1: GND, GPIO40 und GPIO2 in der linken Reihe](../bilder/anschluss-nah.jpg)
+
+Beides sind 3D-Bilder, nach einem Foto der Platine V1.3 gebaut. Kleinteile sind vereinfacht. So sieht die echte Platine aus:
+
+![Foto der Platine V1.3](../bilder/board-rueckseite.jpg)
 
 | H1, linke Reihe | über | Klemme | weiter an |
 | --- | --- | --- | --- |
