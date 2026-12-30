@@ -1,0 +1,27 @@
+partdown 3
+part "Polklemme, Kunststoffteile" {
+  // rough: Alle Maße nach Foto geschätzt, bezogen auf 7,8 mm Lochdurchmesser. An der Klemme prüfen
+  material "ABS"
+  param ring_d = 12 mm in 10..16 mm "Isolierring: Durchmesser (nachmessen)"
+  param ring_h = 6 mm in 3..10 mm "Isolierring: Höhe (nachmessen)"
+  param kappe_d = 10 mm in 8..14 mm "Schraubkappe: Durchmesser (nachmessen)"
+  param kappe_h = 17 mm in 10..25 mm "Schraubkappe: Länge (nachmessen)"
+  param gewinde_h = 13.7 mm in 8..20 mm "Kunststoffgewinde: Länge (nachmessen)"
+  param mutter_sw = 12 mm in 9..14 mm "Mutter: Schlüsselweite (nachmessen)"
+  param hinter_wand = 25.5 mm in 18..35 mm "Länge hinter dem Isolierring (nachmessen)"
+
+  // Isolierring vor der Wand
+  sketch ring_plan on xy { ring = circle(d: ring_d) }
+  ring = extrude(ring_plan, ring_h)
+  // Schraubkappe, zugedreht, mit Öffnung für den Bananenstecker
+  sketch kappe_plan on ring.top { kappe = circle(d: kappe_d) }
+  kappe = extrude(kappe_plan, kappe_h)
+  kappe_kante = chamfer(edges(kappe.top, kappe.sides), 0.6 mm)
+  buchse = hole(kappe.top, at: [0, 0], d: 4 mm, depth: kappe_h - 2 mm)
+  // Griffrillen
+  sketch rille_plan on xy(ring_h + kappe_h - 1.5 mm) { rillen = spin(circle(d: 0.9 mm, center: [kappe_d / 2, 0]), count: 16) }
+  rillen = cut(rille_plan, depth: kappe_h - 4 mm)
+  // Kunststoffgewinde durch die Wand
+  sketch gewinde_plan on xy { gewinde = circle(d: 7.6 mm) }
+  gewinde = extrude(gewinde_plan, gewinde_h, down: true)
+}

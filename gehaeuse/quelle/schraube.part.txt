@@ -1,0 +1,12 @@
+partdown 3
+part "Senkschraube M3 x 12" {
+  material "304 stainless"
+  color "#aeb3b7"
+  bought
+  designation "ISO 10642 M3 x 12"
+  sketch halb on xz { form = polygon([[0, 0], [3.1 mm, 0], [3.1 mm, 0.2 mm], [1.5 mm, 1.8 mm], [1.5 mm, 12 mm], [0, 12 mm]]) }
+  form = revolve(halb, axis: y)
+  sketch antrieb_plan on form.bottom { innensechskant = ngon(6, across: 2 mm) }
+  antrieb = cut(antrieb_plan, depth: 1.2 mm)
+  frame kopf = place(form.bottom, at: [0, 0])
+}

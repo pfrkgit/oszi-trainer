@@ -1,0 +1,25 @@
+partdown 3
+part "Touchglas" {
+  use g = part("gehaeuse.part")
+  material "Glass" (density: 2500 kg/m3)
+  color "#14171b"
+  bought
+  designation ""
+  let b = g.display_v
+  sketch glas_plan on xy { glas = rect(b - 1 mm, b - 1 mm, corner: g.display_r) }
+  glas = extrude(glas_plan, 1.2 mm)
+  // Sichtfläche mit Beispielbild: CH1 gelb, CH2 grün
+  sketch bild_plan on xy(1.2 mm) { bild = rect(71.8 mm, 70.2 mm) }
+  bild = extrude(bild_plan, 0.05 mm)
+  color bild.end "#1b2438"
+  sketch gelb_plan on xy(1.2 mm) { gelb = stroke([[-32 mm, 6 mm], [-24 mm, 6 mm], [-24 mm, 20 mm], [-16 mm, 20 mm], [-16 mm, 6 mm], [-8 mm, 6 mm], [-8 mm, 20 mm], [0, 20 mm], [0, 6 mm], [8 mm, 6 mm], [8 mm, 20 mm], [16 mm, 20 mm], [16 mm, 6 mm], [24 mm, 6 mm], [24 mm, 20 mm], [32 mm, 20 mm]], width: 0.9 mm) }
+  gelb = extrude(gelb_plan, 0.1 mm)
+  color gelb "#ffd23f"
+  sketch gruen_plan on xy(1.2 mm) { gruen = stroke([[-32 mm, -16 mm], [-24 mm, -16 mm], [-24 mm, -2 mm], [-8 mm, -2 mm], [-8 mm, -16 mm], [8 mm, -16 mm], [8 mm, -2 mm], [24 mm, -2 mm], [24 mm, -16 mm], [32 mm, -16 mm]], width: 0.9 mm) }
+  gruen = extrude(gruen_plan, 0.1 mm)
+  color gruen "#6be83c"
+  sketch knopf_plan on xy(1.2 mm) { knoepfe = repeat(rect(16 mm, 7 mm, corner: 1.5 mm), at: row(from: [-26 mm, -29 mm], to: [26 mm, -29 mm], count: 4)) }
+  knoepfe = extrude(knopf_plan, 0.1 mm)
+  color knoepfe "#2a7de1"
+  frame hinten = place(glas.bottom, at: [0, 0])
+}

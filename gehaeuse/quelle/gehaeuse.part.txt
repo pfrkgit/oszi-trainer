@@ -1,0 +1,193 @@
+partdown 3
+part "Pultgehäuse" {
+  material "PETG"
+  color "#d9dbd8"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: Am Gerät gemessen. Der Rahmen läuft nach vorn schmaler zu, durch die Tasche muss die breite Hinterkante
+  param display_b = 87.3 mm in 84..90 mm "Display: Kantenlänge hinten"
+  param display_v = 86.6 mm in 83..90 mm "Display: Kantenlänge vorn"
+  // rough: Datenblattmaß, am Gerät noch nicht nachgemessen
+  param display_t = 13.6 mm in 10..18 mm "Display: Tiefe des grauen Rahmens (nachmessen)"
+  // rough: aus passenden Haltern für dieses Display abgenommen, dort 3,1 bis 3,7 mm
+  param display_r = 3.6 mm in 1..6 mm "Display: Eckenradius (nachmessen)"
+  param spiel = 0.35 mm in 0.1..0.8 mm "Spiel rund ums Display"
+  param versenkt = 8 mm in 5..10 mm "Display versenkt um"
+  param neigung = 40 deg in 38..50 deg "Neigung zum Tisch"
+  // why: So viel Druck auf die Oberkante des Displays soll es ohne Kippen aushalten. Daraus folgt die Standtiefe
+  param kippkraft = 10 N in 5..15 N "Kippsicher bis zu dieser Kraft oben"
+  param breite = 100 mm in 98..120 mm "Breite"
+  param leiste_h = 26 mm in 26..34 mm "Höhe der Anschlussleiste"
+  param leiste_t = 16 mm in 14..40 mm "Tiefe der Anschlussleiste"
+  param wand = 2.4 mm in 2..3.2 mm "Wandstärke"
+  // why: Am Gerät gemessen: Schraublöcher 74,2 mm auseinander, 13,3 mm über der Unterkante
+  param lasche_x = 37.1 mm in 33..39 mm "Schraublasche: Abstand zur Mitte seitlich"
+  param lasche_y = 30.35 mm in 24..32 mm "Schraublasche: Abstand unter der Mitte"
+  param lasche_t = 3.3 mm in 1..10 mm "Schraublasche: Tiefe im Rahmen"
+  param lasche_d = 2.6 mm in 2..3.4 mm "Loch für Laschenschraube"
+  // rough: Passt laut Foto in die Aussparung der Platine, 5,7 mm breit
+  param dom_d = 5.4 mm in 4.4..6.5 mm "Hülse um die Displayschraube"
+  // why: Innen endet die Lasche knapp 2 mm neben dem Loch, dahinter stößt die Hülse an
+  param dom_flach = 1.9 mm in 1.7..3.2 mm "Hülse: Abflachung innen, Abstand zur Lochmitte"
+  // rough: Lochmaß einer vergleichbaren Buchse mit Gewinde 3/8-32, an der gekauften Buchse nachmessen
+  param bnc_d = 9.7 mm in 9..13 mm "Loch für BNC-Buchse (an der Buchse nachmessen)"
+  // why: Rund passt immer. Hat das Gewinde eine flache Seite, hier deren Maß eintragen, dann kann sich die Buchse nicht drehen
+  param bnc_flach = 9.8 mm in 8..13 mm "BNC-Loch: Maß an der flachen Seite, 9,8 = rund"
+  param klemme_d = 7.8 mm in 7..9 mm "Loch für Polklemme"
+  param schraub_d = 2.7 mm in 2.5..4.2 mm "Kernloch Bodenschrauben (4 mm für Gewindeeinsatz)"
+
+  // why: So bleibt hinter jeder Mutter ein gerader Kanal für eine lange Stecknuss
+  let rand_unten = 7 mm
+  let rand_oben = 5.5 mm
+  let deck = 9 mm
+  let feld = display_b + 2 * spiel
+  let schraege = feld + rand_unten + rand_oben
+  let c = cos(neigung)
+  let s = sin(neigung)
+  let vorn = -60 mm
+  let fuss_y = vorn + leiste_t
+  let hoehe = leiste_h + schraege * s
+  let mitte_y = fuss_y + (rand_unten + feld / 2) * c
+  let mitte_z = leiste_h + (rand_unten + feld / 2) * s
+  // Hebel um den hinteren Gummifuß, 5,2 mm hoch auf Boden und Füßen
+  let kante_y = mitte_y + display_b / 2 * c - (display_t - versenkt) * s
+  let kante_z = mitte_z + display_b / 2 * s + (display_t - versenkt) * c + 5.2 mm
+  // rough: Gesamtgewicht vorsichtig mit 300 g angesetzt, ohne Akku, Schwerpunkt bei y = 0
+  let gewicht = 300 g * gravity
+  let kipp_y = kippkraft * (s * kante_z + c * kante_y) / (kippkraft * c + gewicht)
+  let hinten = max(kipp_y + 5 mm, fuss_y + schraege * c + deck + 4 mm)
+  let oben_y = fuss_y + schraege * c + deck
+  let rueck_l = sqrt((hinten - oben_y) * (hinten - oben_y) + hoehe * hoehe)
+  let innen = breite / 2 - wand
+  let bnc_x = 38.5 mm
+  let bnc_z = 11 mm
+  // why: 19 mm ist der übliche Abstand für doppelte Bananenstecker
+  let klemme_x = 19 mm
+  let halter = versenkt + 3 mm
+  // Die Displayschrauben sitzen versenkt, damit die Spitze nicht an die Platine kommt
+  let senk = 1.5 mm
+
+  // Ebene der schrägen Front, Nullpunkt in der Displaymitte
+  frame front_ebene = place(origin: [0, mitte_y, mitte_z], z: [0, -s, c], x: [1, 0, 0])
+
+  // Ebene der schrägen Rückwand, Nullpunkt an der Unterkante
+  frame rueck_ebene = place(origin: [0, hinten, 0], z: [0, hoehe / rueck_l, (hinten - oben_y) / rueck_l], x: [-1, 0, 0])
+
+  // Pultform von der Seite: vorn flache Leiste, dahinter die Schräge, hinten breit auslaufend gegen Kippen
+  sketch seite on yz {
+    profil = polygon([[vorn, 0], [vorn, leiste_h], [fuss_y, leiste_h], [fuss_y + schraege * c, hoehe], [oben_y, hoehe], [hinten, 0]], corner: [0, 6 mm, 5 mm, 6 mm, 6 mm, 0])
+  }
+  koerper = extrude(seite, breite, both: true)
+  // Weiche Seitenkanten, damit nichts drückt
+  kanten = fillet(edges(koerper.start + koerper.end, koerper.side(profil.edge[0]) + koerper.side(profil.edge[1]) + koerper.side(profil.edge[2]) + koerper.side(profil.edge[3]) + koerper.side(profil.edge[4])), 4 mm)
+  hohl = shell(open: koerper.bottom, wall: wand)
+
+  // Vier dünne Rippen zwischen den Buchsen tragen Leiste und Displayrahmen beim Drucken
+  sketch rippen_plan on yz(-29.1 mm) {
+    rippe = polygon([[vorn + 1 mm, 0], [vorn + 1 mm, leiste_h - 7 mm], [vorn + 7 mm, leiste_h - 1 mm], [fuss_y, leiste_h - 1 mm], [fuss_y + 11 mm, leiste_h - 1 mm + 11 mm * tan(neigung)], [fuss_y + 11 mm, 0]])
+  }
+  rippe = extrude(rippen_plan, 1.2 mm)
+  rippen = repeat(rippe, at: [[-28.5 mm, 0, 0], [-9.5 mm, 0, 0], [9.5 mm, 0, 0], [28.5 mm, 0, 0]])
+
+  // Rahmen hinter der Schräge, in dem das Display sitzt
+  sketch rahmen_plan on front_ebene {
+    rahmen = rect(breite - 2 * wand + 1 mm, feld + 6 mm)
+  }
+  rahmen = extrude(rahmen_plan, halter - 1.5 mm, from: -halter)
+  sketch tasche_plan on front_ebene {
+    tasche = rect(feld, feld, corner: display_r)
+  }
+  // Tasche für den grauen Displayrahmen
+  tasche = cut(tasche_plan, depth: versenkt)
+  sketch fenster_plan on front_ebene {
+    fenster = polygon([[-37 mm, -37 mm], [37 mm, -37 mm], [37 mm, 4 mm], [12 mm, 37 mm], [-12 mm, 37 mm], [-37 mm, 4 mm]], corner: 2 mm) - rect(14 mm, 47 mm - lasche_y, center: [-37 mm, -(33 mm + lasche_y) / 2], corner: 3 mm) - rect(14 mm, 47 mm - lasche_y, center: [37 mm, -(33 mm + lasche_y) / 2], corner: 3 mm)
+  }
+  // Fenster für die Platine, oben abgeschrägt, damit es ohne Stützen druckt
+  fenster = cut(fenster_plan, depth: halter + 6 mm)
+  sketch dom_plan on front_ebene {
+    links = circle(d: dom_d, center: [-lasche_x, -lasche_y]) & rect(10 mm, 10 mm, center: [-lasche_x + dom_flach - 5 mm, -lasche_y])
+    rechts = circle(d: dom_d, center: [lasche_x, -lasche_y]) & rect(10 mm, 10 mm, center: [lasche_x - dom_flach + 5 mm, -lasche_y])
+  }
+  // Dome bis an die Schraublaschen im Displayrahmen
+  // why: 0,2 mm kürzer als die Tiefe, damit der Rahmen aufliegt und nicht wackelt
+  dome = extrude(dom_plan, lasche_t + 0.8 mm, from: -versenkt - 1 mm)
+  sketch laschenloch_plan on front_ebene {
+    loecher = circle(d: lasche_d, center: [-lasche_x, -lasche_y]) + circle(d: lasche_d, center: [lasche_x, -lasche_y])
+  }
+  // Durchgang für die beiden Displayschrauben, von hinten geschraubt
+  laschenloecher = cut(laschenloch_plan, depth: halter + 6 mm)
+  sketch senkung_plan on front_ebene {
+    senkungen = circle(d: 5.4 mm, center: [-lasche_x, -lasche_y]) + circle(d: 5.4 mm, center: [lasche_x, -lasche_y])
+  }
+  // Platz für die Schraubenköpfe
+  laschensenkung = cut(senkung_plan, depth: senk + 1 mm, from: halter - senk)
+
+  // Griffmulde rechts: USB-C, Taste und SD-Karte bleiben erreichbar
+  sketch mulde_plan on front_ebene {
+    mulde = rect(30 mm, 50 mm, center: [feld / 2 + 14 mm, 7 mm], corner: 3 mm)
+  }
+  mulde = cut(mulde_plan, depth: versenkt + 0.8 mm)
+
+  // Zwei BNC-Buchsen vorn außen
+  sketch bnc_plan on koerper.front {
+    links = circle(d: bnc_d, center: [-bnc_x, bnc_z]) & rect(20 mm, bnc_flach, center: [-bnc_x, bnc_z + (bnc_d - bnc_flach) / 2])
+    rechts = circle(d: bnc_d, center: [bnc_x, bnc_z]) & rect(20 mm, bnc_flach, center: [bnc_x, bnc_z + (bnc_d - bnc_flach) / 2])
+  }
+  bnc_loecher = cut(bnc_plan, depth: wand + 1 mm)
+
+  // Drei Polklemmen dazwischen: CH1 gelb, GND schwarz, CH2 grün
+  sketch klemmen_plan on koerper.front {
+    klemmen = circle(d: klemme_d, center: [-klemme_x, bnc_z]) + circle(d: klemme_d, center: [0, bnc_z]) + circle(d: klemme_d, center: [klemme_x, bnc_z])
+  }
+  klemmenloecher = cut(klemmen_plan, depth: wand + 1 mm)
+
+  // Drei Taschen innen in der Frontwand, in die der Boden einhakt
+  frame haken_ebene = place(origin: [0, vorn + 1.2 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch haken_plan on haken_ebene {
+    taschen = repeat(rect(12 mm, 1.9 mm, center: [0, 2.55 mm]), at: [[-klemme_x, 0], [0, 0], [klemme_x, 0]])
+  }
+  hakentaschen = cut(haken_plan, depth: 1.3 mm)
+
+  // Dome für die beiden Bodenschrauben hinten
+  sketch fuss_plan on xy {
+    hinten = circle(d: 8 mm, center: [-innen + 3.6 mm, hinten - 15 mm]) + circle(d: 8 mm, center: [innen - 3.6 mm, hinten - 15 mm])
+  }
+  schraubdome = extrude(fuss_plan, 12 mm)
+  bodenloecher = hole(koerper.bottom, at: [[-innen + 3.6 mm, -(hinten - 15 mm)], [innen - 3.6 mm, -(hinten - 15 mm)]], d: schraub_d, depth: 10 mm)
+
+  // Warme Luft vom Display kann hinten hinaus
+  sketch schlitz_plan on rueck_ebene {
+    schlitze = repeat(slot(from: [0, 48 mm], to: [0, 74 mm], width: 2.6 mm), at: row(from: [-28 mm, 0], to: [28 mm, 0], count: 9))
+  }
+  schlitze = cut(schlitz_plan, depth: wand + 1 mm)
+
+  // Beschriftung, 0,5 mm tief
+  sketch schrift_hinten on rueck_ebene {
+    name = text("OSZI-TRAINER", height: 6 mm, font: bold, at: [0, 28 mm], align: center)
+  }
+  schrift_rueck = cut(schrift_hinten, depth: 0.5 mm)
+  // Auf der Leiste steht über jeder Buchse ihr Kanal
+  frame leiste_oben = place(origin: [0, 0, leiste_h], z: [0, 0, 1], x: [1, 0, 0])
+  sketch schrift_oben on leiste_oben {
+    b1 = text("CH1", height: 4 mm, font: bold, at: [-bnc_x, vorn + 7.5 mm], align: center)
+    k1 = text("CH1", height: 4 mm, font: bold, at: [-klemme_x, vorn + 7.5 mm], align: center)
+    masse = text("GND", height: 4 mm, font: bold, at: [0, vorn + 7.5 mm], align: center)
+    k2 = text("CH2", height: 4 mm, font: bold, at: [klemme_x, vorn + 7.5 mm], align: center)
+    b2 = text("CH2", height: 4 mm, font: bold, at: [bnc_x, vorn + 7.5 mm], align: center)
+  }
+  schrift_leiste = cut(schrift_oben, depth: 0.5 mm)
+
+  frame print_bed = place(koerper.bottom, at: [0, 0])
+  frame unten = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame display_sitz = place(origin: [0, mitte_y + s * versenkt, mitte_z - c * versenkt], z: [0, -s, c], x: [1, 0, 0])
+  frame bnc_links = place(origin: [-bnc_x, vorn, bnc_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame bnc_rechts = place(origin: [bnc_x, vorn, bnc_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame klemme_1 = place(origin: [-klemme_x, vorn, bnc_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame klemme_2 = place(origin: [0, vorn, bnc_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame klemme_3 = place(origin: [klemme_x, vorn, bnc_z], z: [0, -1, 0], x: [1, 0, 0])
+  // Sitz der Displayschrauben hinten am Rahmen
+  frame lasche_links = place(origin: [-lasche_x, mitte_y - lasche_y * c + s * (halter - senk), mitte_z - lasche_y * s - c * (halter - senk)], z: [0, s, -c], x: [1, 0, 0])
+  frame lasche_rechts = place(origin: [lasche_x, mitte_y - lasche_y * c + s * (halter - senk), mitte_z - lasche_y * s - c * (halter - senk)], z: [0, s, -c], x: [1, 0, 0])
+
+}

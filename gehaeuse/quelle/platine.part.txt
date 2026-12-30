@@ -1,0 +1,15 @@
+partdown 3
+part "Schutzplatine" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f7d4f"
+  made by cut then drill then solder
+  // Lochrasterstück mit einem Widerstand je Kanal
+  sketch plan on xy { platte = rect(30 mm, 20 mm) }
+  platte = extrude(plan, 1.6 mm)
+  loecher = hole(platte.top, at: [[-12.5 mm, 0], [12.5 mm, 0]], d: 2.7 mm)
+  widerstaende = tube(along: [[-4 mm, 5 mm, 2.7 mm], [4 mm, 5 mm, 2.7 mm]], d: 2.4 mm)
+  widerstaende2 = tube(along: [[-4 mm, -5 mm, 2.7 mm], [4 mm, -5 mm, 2.7 mm]], d: 2.4 mm)
+  color widerstaende "#cdb48a"
+  color widerstaende2 "#cdb48a"
+  frame unten = place(platte.bottom, at: [0, 0])
+}

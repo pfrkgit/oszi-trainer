@@ -1,0 +1,35 @@
+partdown 3
+part "BNC-Buchse" {
+  use g = part("gehaeuse.part")
+  // rough: 27 mm Länge laut Angebot, die übrigen Maße aus dessen Bild und einer vergleichbaren Buchse. An der gekauften Buchse prüfen
+  material "360 brass"
+  color "#c3c6c8"
+  bought
+  designation "BNC-Einbaubuchse 50 Ohm, Lötanschluss, 3/8-32 UNEF, mit Mutter und Lötfahne"
+  sketch flansch_plan on xy { flansch = circle(d: 13 mm) }
+  flansch = extrude(flansch_plan, 2.5 mm)
+  sketch rohr_plan on xy(2 mm) { rohr = circle(d: 9.6 mm) - circle(d: 8.1 mm) }
+  rohr = extrude(rohr_plan, 11 mm)
+  sketch isolator_plan on xy(2 mm) { isolator = circle(d: 4.8 mm) - circle(d: 1.4 mm) }
+  isolator = extrude(isolator_plan, 7.5 mm)
+  color isolator "#f1efe8"
+  // Zwei Zapfen für den Bajonettverschluss
+  nocken = tube(along: [[-5.6 mm, 0, 8.5 mm], [-4.4 mm, 0, 8.5 mm]], d: 2 mm)
+  nocken2 = tube(along: [[4.4 mm, 0, 8.5 mm], [5.6 mm, 0, 8.5 mm]], d: 2 mm)
+  sketch gewinde_plan on xy { gewinde = circle(d: 9.4 mm) }
+  gewinde = extrude(gewinde_plan, 7.6 mm, down: true)
+  // Lötfahne für GND unter der Mutter, nach dem Festziehen nach hinten gebogen
+  sketch fahne_plan on xy(-g.wand) { fahne = circle(d: 12.6 mm) + slot(from: [0, 0], to: [0, -7 mm], width: 3.6 mm) }
+  fahne = extrude(fahne_plan, 0.6 mm, down: true)
+  sketch fahne2_plan on xy(-g.wand) { fahne2 = rect(3.6 mm, 0.6 mm, center: [0, -8.4 mm]) }
+  fahne2 = extrude(fahne2_plan, 7 mm, down: true)
+  sketch mutter_plan on xy(-g.wand - 0.6 mm) { mutter = ngon(6, across: 12.7 mm) }
+  mutter = extrude(mutter_plan, 2.5 mm, down: true)
+  sketch kern_plan on xy(-7.5 mm) { kern = circle(d: 5 mm) }
+  kern = extrude(kern_plan, 2.9 mm, down: true)
+  color kern "#f1efe8"
+  sketch stift_plan on xy(-9 mm) { stift = circle(d: 2 mm) }
+  stift = extrude(stift_plan, 5 mm, down: true)
+  color stift "#d9b04a"
+  frame flanschseite = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

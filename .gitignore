@@ -1,0 +1,19 @@
+# Nur ausdrücklich Freigegebenes kommt ins öffentliche Repository.
+# Fremde Vorlagen, Datenblätter, Shopbilder, Originalfotos und Notizen bleiben lokal.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE.md
+!/bilder/
+!/firmware/
+!/gehaeuse/
+!/doku/
+/doku/*
+!/doku/verkabelung.md
+!/doku/board-4848S040/
+/doku/board-4848S040/*
+!/doku/board-4848S040/anschluesse.md
+CLAUDE.md
+*.bin
+/firmware/esp-idf-pfad.txt

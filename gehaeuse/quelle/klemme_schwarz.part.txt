@@ -1,0 +1,23 @@
+partdown 3
+part "Polklemme schwarz" {
+  use g = part("gehaeuse.part")
+  use f = part("klemme_form.part")
+  // rough: Maße nach Foto geschätzt, siehe klemme_form
+  material "ABS"
+  color "#1c1d1f"
+  bought
+  designation "Polklemme 4 mm schwarz, isoliert, mit Schraubkappe"
+  kunststoff = import("klemme_form.part")
+  // Mutter hinter der Wand
+  sketch mutter_plan on xy(-g.wand) { mutter = ngon(6, across: f.mutter_sw) }
+  mutter = extrude(mutter_plan, 2.5 mm, down: true)
+  color mutter "#c3c6c8"
+  // Lötspitze mit zwei kleinen Muttern
+  sketch bolzen_plan on xy(-f.gewinde_h) { bolzen = circle(d: 3.6 mm) }
+  bolzen = extrude(bolzen_plan, f.hinter_wand - f.gewinde_h, down: true)
+  color bolzen "#c3c6c8"
+  sketch klein_plan on xy(-f.gewinde_h) { klein = ngon(6, across: 6.5 mm) }
+  klein = extrude(klein_plan, 6.2 mm, down: true)
+  color klein "#c3c6c8"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

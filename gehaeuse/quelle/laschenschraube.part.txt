@@ -1,0 +1,13 @@
+partdown 3
+part "Displayschraube" {
+  // why: Greift nur etwa 1,7 mm in die Lasche, damit die Spitze nicht an die Platine kommt
+  material "304 stainless"
+  color "#aeb3b7"
+  bought
+  designation "Blechschraube 2,2 x 6,5 mm, Linsenkopf"
+  sketch kopf_plan on xy { kopf = circle(d: 4 mm) }
+  kopf = extrude(kopf_plan, 1.6 mm)
+  sketch schaft_plan on xy { schaft = circle(d: 2.2 mm) }
+  schaft = extrude(schaft_plan, 6.5 mm, down: true)
+  frame auflage = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Bodenplatte" {
+  use g = part("gehaeuse.part")
+  material "PETG"
+  color "#8f9aa3"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param dicke = 3 mm in 2.4..5 mm "Dicke"
+  param fuss_d = 10 mm in 8..14 mm "Gummifuß: Durchmesser"
+  let vorn = g.vorn
+  let hinten = g.hinten
+
+  sketch platte_plan on xy { platte = rect(g.breite - 1 mm, hinten - vorn - 1 mm, center: [0, (vorn + hinten) / 2], corner: 3.5 mm) }
+  platte = extrude(platte_plan, dicke, down: true)
+  fase = chamfer(edges(platte.bottom, platte.sides), 0.8 mm)
+  // Leisten greifen ins Gehäuse und richten es aus
+  sketch leisten_plan on platte.top {
+    leisten = rect(1.6 mm, 40 mm, center: [-g.innen + 1.1 mm, 8 mm]) + rect(1.6 mm, 40 mm, center: [g.innen - 1.1 mm, 8 mm]) + rect(50 mm, 1.6 mm, center: [0, hinten - 6.5 mm])
+  }
+  leisten = extrude(leisten_plan, 2.5 mm)
+  // Drei Haken vorn greifen in die Frontwand, deshalb braucht es vorn keine Schrauben
+  sketch haken_plan on yz(-5.5 mm) {
+    haken = polygon([[vorn + 4.2 mm, 0], [vorn + 2.7 mm, 0], [vorn + 2.7 mm, 1.75 mm], [vorn + 1.6 mm, 2 mm], [vorn + 1.6 mm, 3 mm], [vorn + 4.2 mm, 3 mm]])
+  }
+  haken = extrude(haken_plan, 11 mm)
+  hakenreihe = repeat(haken, at: [[0, 0, 0], [-g.klemme_x, 0, 0], [g.klemme_x, 0, 0]])
+  // Zwei Sockel für die Platine mit den Schutzwiderständen
+  sketch sockel_plan on platte.top { sockel = circle(d: 6.5 mm, center: [-12.5 mm, 12 mm]) + circle(d: 6.5 mm, center: [12.5 mm, 12 mm]) }
+  sockel = extrude(sockel_plan, 4 mm)
+  sockel_loecher = hole(sockel.top, at: [[-12.5 mm, 12 mm], [12.5 mm, 12 mm]], d: 2.1 mm, depth: 5 mm)
+  // Zwei versenkte Bodenschrauben hinten
+  schrauben = hole(platte.bottom, at: [[-g.innen + 3.6 mm, -(hinten - 15 mm)], [g.innen - 3.6 mm, -(hinten - 15 mm)]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // Flache Mulden für geklebte Gummifüße, weit außen für guten Stand
+  fussmulden = hole(platte.bottom, at: [[-39 mm, -(vorn + 8 mm)], [39 mm, -(vorn + 8 mm)], [-32 mm, -(hinten - 7.5 mm)], [32 mm, -(hinten - 7.5 mm)]], d: fuss_d + 0.4 mm, depth: 0.8 mm)
+
+  frame print_bed = place(platte.bottom, at: [0, 0])
+  frame oben = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame platine = place(sockel.top, at: [0, 12 mm])
+  frame schraubloch = axis(schrauben, at: platte.bottom)
+  frame fuesse = axis(fussmulden, at: fussmulden.floor)
+}

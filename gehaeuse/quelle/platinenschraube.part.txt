@@ -1,0 +1,12 @@
+partdown 3
+part "Platinenschraube" {
+  material "304 stainless"
+  color "#aeb3b7"
+  bought
+  designation "Blechschraube 2,5 x 6 mm, Linsenkopf"
+  sketch kopf_plan on xy { kopf = circle(d: 4.5 mm) }
+  kopf = extrude(kopf_plan, 1.8 mm)
+  sketch schaft_plan on xy { schaft = circle(d: 2.4 mm) }
+  schaft = extrude(schaft_plan, 6 mm, down: true)
+  frame auflage = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

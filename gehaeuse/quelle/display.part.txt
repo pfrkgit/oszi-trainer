@@ -1,0 +1,43 @@
+partdown 3
+part "Displayeinheit" {
+  use g = part("gehaeuse.part")
+  // Vorhandenes Teil: Guition ESP32-4848S040 ohne hintere Dose
+  material "ABS"
+  color "#6b7680"
+  bought
+  designation "Guition ESP32-4848S040"
+  mass 120 g
+
+  let b = g.display_b
+  let t = g.display_t
+  // rough: Abstand der Platine zum Rahmenrand geschätzt, aus 8,5 mm Buchsenhöhe
+  let platine_z = 5.5 mm
+
+  // Rahmen, nach vorn schmaler
+  sketch rahmen_plan on xy { rahmen = rect(b, b, corner: g.display_r) }
+  rahmen = extrude(rahmen_plan, t - 1.2 mm, draft: atan((b - g.display_v) / 2 / t))
+  sketch innen_plan on xy { innen = rect(b - 4.6 mm, b - 4.6 mm, corner: 1.5 mm) }
+  innen = cut(innen_plan, depth: t, both: true, from: 0 mm)
+  sketch platine_plan on xy(platine_z) { platine = rect(b - 4 mm, b - 4 mm) }
+  platine = extrude(platine_plan, t - 1.2 mm - platine_z)
+  color platine.start "#d98a1e"
+  // Schraublaschen links und rechts
+  sketch laschen_plan on xy(g.lasche_t) {
+    laschen = slot(from: [-g.lasche_x, -g.lasche_y], to: [-b / 2 + 5 mm, -g.lasche_y], width: 8 mm) + slot(from: [g.lasche_x, -g.lasche_y], to: [b / 2 - 5 mm, -g.lasche_y], width: 8 mm)
+  }
+  laschen = extrude(laschen_plan, 1.5 mm)
+  sketch loch_plan on xy(g.lasche_t) { loecher = circle(d: 1.9 mm, center: [-g.lasche_x, -g.lasche_y]) + circle(d: 1.9 mm, center: [g.lasche_x, -g.lasche_y]) }
+  laschenloecher = cut(loch_plan, depth: 3.4 mm, both: true)
+  // Buchse H1 ragt 3 mm über den Rahmenrand hinaus
+  sketch h1_plan on xy(platine_z) { buchse = rect(5 mm, 10.2 mm, center: [-27 mm, -17 mm]) }
+  h1 = extrude(h1_plan, platine_z + 3 mm, down: true)
+  color h1 "#1d1f21"
+  // USB-C, von vorn gesehen rechts
+  sketch usb_plan on yz(b / 2 - 6 mm) { usb = slot(from: [-11.2 mm, platine_z - 1.5 mm], to: [-5.2 mm, platine_z - 1.5 mm], width: 3.6 mm) }
+  usb_oeffnung = cut(usb_plan, depth: 14 mm, both: true)
+  sketch usb_kern on yz(b / 2 - 7 mm) { kern = slot(from: [-11.2 mm, platine_z - 1.5 mm], to: [-5.2 mm, platine_z - 1.5 mm], width: 3.2 mm) }
+  usb = extrude(usb_kern, 13.5 mm, from: -8 mm)
+  color usb "#b9bcc0"
+  frame hinten = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame glas_sitz = place(origin: [0, 0, t - 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

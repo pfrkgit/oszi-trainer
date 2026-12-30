@@ -1,0 +1,12 @@
+partdown 3
+part "Gummifuß" {
+  use b = part("boden.part")
+  material "Rubber" (density: 1100 kg/m3)
+  color "#4a4d50"
+  bought
+  designation "Gummifuß selbstklebend 10 x 3 mm"
+  sketch plan on xy { scheibe = circle(d: b.fuss_d) }
+  scheibe = extrude(plan, 3 mm)
+  rand = fillet(edges(scheibe.top, scheibe.sides), 1 mm)
+  frame kleber = place(scheibe.bottom, at: [0, 0])
+}
