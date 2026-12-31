@@ -1,6 +1,6 @@
 # Oszi-Trainer
 
-![Oszi-Trainer, 3D-Render](bilder/render-vorn.jpg)
+![Der Oszi-Trainer im gedruckten Gehäuse neben einem Hantek DSO2D15](bilder/trainer-am-hantek.jpg)
 
 Ein Übungsgerät fürs Oszilloskop auf einem 4-Zoll-Touchdisplay mit ESP32-S3 (Guition ESP32-4848S040). Es gibt Signale auf zwei Kanälen aus, stellt dazu Messaufgaben, nennt die passenden Einstellungen am Oszilloskop und prüft die eingegebenen Messwerte.
 
@@ -29,7 +29,7 @@ Firmware 0.3.1 vom 30.12.2026.
 | Display, Touch, Bedienung | läuft auf Platine V1.3 |
 | Am Oszilloskop gemessen und richtig | Rechteck 1 kHz auf beiden Kanälen, „Periodisches Signal“ (leicht, mittel), „Burst“ (leicht), „Frequenzteiler“ (leicht) |
 | Übrige Lektionen | nur am PC geprüft, noch nicht gemessen |
-| Gehäuse | Probestück passt, das ganze Gehäuse ist noch nicht gedruckt. Das Loch für die BNC-Buchsen ist vorläufig |
+| Gehäuse | gedruckt, das Display passt genau. An den Seitenwänden sind deutliche Rillen zu sehen. Bodenplatte, Polklemmen, BNC-Buchsen und Verkabelung sind eingebaut, beide Kanäle kommen am Oszilloskop an |
 
 ![Messung am Oszilloskop: Frequenzteiler, 1000 Hz und 500 Hz](bilder/messung-frequenzteiler.jpg)
 

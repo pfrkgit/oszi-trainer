@@ -6,6 +6,8 @@
 !/README.md
 !/LICENSE.md
 !/bilder/
+# Originalfotos enthalten den Aufnahmeort
+/bilder/IMG_*
 !/docs/
 !/firmware/
 !/gehaeuse/

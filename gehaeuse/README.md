@@ -1,8 +1,10 @@
 # Pultgehäuse
 
+![Vorderseite, 3D-Render](../bilder/render-vorn.jpg)
+
 ![Rückseite, 3D-Render](../bilder/render-hinten.jpg)
 
-> **Vorabstand vom 31.12.2026.** Das Probestück ist gedruckt und passt (Tasche fürs Display, Schraublöcher, Loch für die Polklemmen). Das ganze Gehäuse ist noch nicht gedruckt. Das BNC-Loch hat 9,5 mm, passend zu Buchsen mit gemessenen 9,3 mm Gewinde, und ist so noch nicht gedruckt. Das gedruckte Probestück hatte dort 9,7 mm. Belastungstests gibt es nicht. Bitte vor dem Nachbau selbst prüfen.
+> **Stand 31.12.2026.** Das Gehäuse ist einmal ohne Stützen gedruckt, das Display passt genau. An den Seitenwänden sind deutliche waagerechte Rillen zu sehen, vermutlich durch unterschiedlich lange Schichtzeiten. Die Bodenplatte passt, Polklemmen und BNC-Buchsen sind eingebaut. Das BNC-Loch hat 9,5 mm, passend zu Buchsen mit gemessenen 9,3 mm Gewinde. Belastungstests gibt es nicht. Bitte vor dem Nachbau selbst prüfen.
 
 | Datei | Inhalt |
 | --- | --- |
