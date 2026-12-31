@@ -10,6 +10,10 @@ Dies ist eine eigenständige Abwandlung und keine offizielle ScopeBuddy-Version.
 
 *English summary: [below](#english).*
 
+| 3D-Modell von vorn | von hinten |
+| --- | --- |
+| ![Gehäuse von vorn, 3D-Render](bilder/render-vorn.jpg) | ![Gehäuse von hinten, 3D-Render](bilder/render-hinten.jpg) |
+
 ## Was es kann
 
 - 23 Lektionen in drei Stufen: Frequenz, Tastgrad, Pulsbreiten, Burst, Servosignal, Frequenzteiler, UART, I²C, SPI, Manchester und mehr
@@ -45,6 +49,8 @@ Firmware 0.3.1 vom 30.12.2026.
 | CH1 (gelb) | GPIO40 |
 | CH2 (grün) | GPIO2 |
 | Masse | GND |
+
+![Stiftleiste an Buchse H1 auf der Rückseite des Displays, 3D-Render](bilder/anschluss-nah.jpg)
 
 Die Ausgänge liefern 3,3 V. Nur Messgeräte anschließen, keine Last und keine fremde Spannung.
 
