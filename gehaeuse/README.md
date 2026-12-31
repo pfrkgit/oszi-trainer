@@ -2,7 +2,7 @@
 
 ![Rückseite, 3D-Render](../bilder/render-hinten.jpg)
 
-> **Vorabstand vom 30.12.2026.** Das Probestück ist gedruckt und passt (Tasche fürs Display, Schraublöcher, Loch für die Polklemmen). Das ganze Gehäuse ist noch nicht gedruckt. Das BNC-Loch hat 9,7 mm und wird noch an echten Buchsen geprüft. Belastungstests gibt es nicht. Bitte vor dem Nachbau selbst prüfen.
+> **Vorabstand vom 31.12.2026.** Das Probestück ist gedruckt und passt (Tasche fürs Display, Schraublöcher, Loch für die Polklemmen). Das ganze Gehäuse ist noch nicht gedruckt. Das BNC-Loch hat 9,5 mm, passend zu Buchsen mit gemessenen 9,3 mm Gewinde, und ist so noch nicht gedruckt. Das gedruckte Probestück hatte dort 9,7 mm. Belastungstests gibt es nicht. Bitte vor dem Nachbau selbst prüfen.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -20,7 +20,7 @@ PETG, Düse 0,4 mm, 3 Wände, 15 % Füllung, laut Prüfung am Modell ohne Stütz
 
 - Guition ESP32-4848S040 ohne die hintere Dose, der graue Rahmen bleibt dran
 - 3 Polklemmen für 4-mm-Stecker, gelb, schwarz, grün, Lochdurchmesser 7,8 mm
-- 2 BNC-Einbaubuchsen mit Lötfahne
+- 2 BNC-Einbaubuchsen mit Lötfahne, Gewinde 9,3 mm, Kragen 12,4 mm, Mutter 12,5 mm
 - 2 Schrauben 2,2 × 6,5 mm fürs Display, 2 Schrauben M3 × 12 für die Bodenplatte
 - 4 Gummifüße 10 × 3 mm
 - Verkabelung: [../doku/verkabelung.md](../doku/verkabelung.md)

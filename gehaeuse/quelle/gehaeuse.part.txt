@@ -30,10 +30,10 @@ part "Pultgehäuse" {
   param dom_d = 5.4 mm in 4.4..6.5 mm "Hülse um die Displayschraube"
   // why: Innen endet die Lasche knapp 2 mm neben dem Loch, dahinter stößt die Hülse an
   param dom_flach = 1.9 mm in 1.7..3.2 mm "Hülse: Abflachung innen, Abstand zur Lochmitte"
-  // rough: Lochmaß einer vergleichbaren Buchse mit Gewinde 3/8-32, an der gekauften Buchse nachmessen
-  param bnc_d = 9.7 mm in 9..13 mm "Loch für BNC-Buchse (an der Buchse nachmessen)"
+  // why: Gewinde an der Buchse gemessen, 9,3 mm. Dazu 0,2 mm Luft
+  param bnc_d = 9.5 mm in 9..13 mm "Loch für BNC-Buchse"
   // why: Rund passt immer. Hat das Gewinde eine flache Seite, hier deren Maß eintragen, dann kann sich die Buchse nicht drehen
-  param bnc_flach = 9.8 mm in 8..13 mm "BNC-Loch: Maß an der flachen Seite, 9,8 = rund"
+  param bnc_flach = 9.6 mm in 8..13 mm "BNC-Loch: Maß an der flachen Seite, 9,6 = rund"
   param klemme_d = 7.8 mm in 7..9 mm "Loch für Polklemme"
   param schraub_d = 2.7 mm in 2.5..4.2 mm "Kernloch Bodenschrauben (4 mm für Gewindeeinsatz)"
 
